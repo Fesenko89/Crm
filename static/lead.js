@@ -115,7 +115,7 @@ async function leadCard(id, q) {
   const ib = (i, t, c, fn) => h('button', {class: 'li ' + c, title: t, 'aria-label': t, onclick: fn}, icon(i)), refused = M.lists.lead_status.find(s => s.code === 'refused');
   const tools = h('div', {class: 'ltools noprint'}, w && [ib('trash', 'Видалити ліда', 'red', () => confirmBox('Видалити ліда', `«${r._label}» зникне зі списків.`, 'Видалити', async () => { await api('leads/' + id, 'DELETE'); toast('Видалено'); location.hash = back; })),
     ib('warn', r.junk ? 'Зняти позначку «неякісний»' : 'Відмітити як неякісний', 'org' + (r.junk ? ' on' : ''), put({junk: r.junk ? 0 : 1}, r.junk ? 'Позначку знято' : 'Позначено як неякісний')), refused && ib('box', 'Відмітити як програний', 'red', () => toStatus(refused)),
-    ib('copy', 'Копіювати', 'vio', () => { const {id: _, _rel, student_id, created_at, ...c} = r; edit('leads', c); })], ib('link', 'Скопіювати посилання', '', () => copyText(location.origin + '/' + url(''))), ib('print', 'Друк', '', () => print()));
+    ib('copy', 'Копіювати', 'vio', () => { const {id: _, _rel, student_id, created_at, ...c} = r; edit('leads', c); })], ib('link', 'Скопіювати посилання', '', () => copyText(location.href.split('#')[0] + url(''))), ib('print', 'Друк', '', () => print()));
 
   const stages = leadStages(r), at = stages.findIndex(s => s.id === r.status_id), side = s => s.grp === 'side';
   const funnel = h('div', {class: 'funnel', role: 'group', 'aria-label': 'Статус ліда'}, stages.map((s, i) => { const on = i === at || (side(s) ? false : side(stages[at] || {}) ? s.id in rel.stages : i < at), d = rel.stages[s.id];
